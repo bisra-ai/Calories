@@ -1,0 +1,9 @@
+# Imágenes originales usadas para generar assets/img/foods.png
+src/
+
+# Sistema y editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+*.log

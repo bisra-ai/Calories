@@ -1,0 +1,74 @@
+/* ==========================================================================
+   Layout: barra superior, pasos, vistas y pie de página
+   ========================================================================== */
+
+/* Barra superior */
+.appbar {
+  position: sticky; top: 0; z-index: 40;
+  background: var(--brand); color: var(--brand-ink);
+  box-shadow: 0 1px 0 rgb(0 0 0 / .15), 0 6px 18px rgb(10 30 15 / .12);
+}
+.appbar__row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; padding-block: 12px 4px; }
+
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 21px; letter-spacing: -.02em; text-decoration: none; }
+.brand svg { width: 30px; height: 30px; }
+
+.goal-summary { margin-left: auto; display: flex; flex-wrap: wrap; gap: 6px; }
+.goal-chip {
+  display: flex; align-items: center; gap: 6px;
+  padding: 4px 12px 4px 10px; border-radius: 999px;
+  background: rgb(255 255 255 / .1); font-size: 14px; white-space: nowrap;
+}
+.goal-chip dt { display: flex; align-items: center; gap: 6px; color: var(--brand-muted); }
+.goal-chip dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
+.goal-chip .dot { width: 8px; height: 8px; border-radius: 50%; }
+.goal-chip--kcal { background: var(--accent); color: var(--accent-ink); }
+.goal-chip--kcal dt { color: inherit; opacity: .75; }
+
+/* Pasos */
+.stepper { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+.stepper::-webkit-scrollbar { display: none; }
+.stepper__item {
+  flex: none; display: flex; align-items: center; gap: 10px;
+  padding: 8px 16px 10px 2px; margin-right: 8px;
+  color: var(--brand-muted); text-decoration: none; font-weight: 700; font-size: 15px;
+  border-bottom: 3px solid transparent;
+  transition: color .15s, border-color .15s;
+}
+.stepper__item:hover { color: var(--brand-ink); }
+.stepper__text { display: grid; line-height: 1.15; }
+.stepper__text small { font-size: 12px; font-weight: 500; opacity: .8; }
+.stepper__num {
+  width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center;
+  background: rgb(255 255 255 / .14); font-size: 13px; font-weight: 800;
+}
+.stepper__num .icon { width: 16px; height: 16px; stroke-width: 2.5; }
+.stepper__item[aria-current="page"] { color: var(--brand-ink); border-color: var(--accent); }
+.stepper__item[aria-current="page"] .stepper__num { background: var(--accent); color: var(--accent-ink); }
+.stepper__item.is-done .stepper__num { background: var(--brand-ink); color: var(--brand); }
+.stepper__item--extra { margin-left: auto; }
+
+/* Vistas */
+.view { padding-block: clamp(24px, 3.5vw, 44px) 64px; }
+#view-datos { padding-top: 0; }
+.view--with-dock { padding-bottom: 130px; }
+
+.page-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px 24px; margin-bottom: 24px; }
+.page-head p { margin-top: 8px; max-width: 64ch; color: var(--muted); font-size: 17px; }
+
+/* Pie */
+.site-footer { border-top: 1px solid var(--line); background: var(--surface); color: var(--muted); font-size: 14px; padding-block: 32px; }
+.site-footer__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 40px; }
+.site-footer b { color: var(--ink); }
+
+@media (max-width: 900px) {
+  .goal-summary { margin-left: 0; width: 100%; }
+  .stepper__item--extra { margin-left: 0; }
+}
+@media (max-width: 600px) {
+  .appbar__row { padding-top: 10px; }
+  .goal-chip { font-size: 13px; padding: 3px 10px 3px 8px; }
+  .stepper__text small { display: none; }
+  .stepper__item { padding-right: 8px; margin-right: 2px; gap: 8px; font-size: 14px; }
+  .site-footer__grid { grid-template-columns: minmax(0, 1fr); }
+}

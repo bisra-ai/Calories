@@ -1,0 +1,62 @@
+/* ==========================================================================
+   Tokens de diseño
+   VOICE   herramienta diaria para gym y running: pasos claros, apetitosa, sin jerga
+   IDEA    un puesto de mercado: producto brillante en charolas limpias + la etiqueta nutrimental
+   PICTURE el plato de macros en vivo (paso 1) y alimentos 3D grandes (pasos 2 y 3)
+   COLOUR  verde aguacate de marca, charolas claras, jitomate = proteína, mango = carbos, oliva = grasa
+   TYPE    Archivo 800 para títulos + Archivo para texto
+   ========================================================================== */
+:root {
+  color-scheme: light dark;
+
+  /* Superficies */
+  --bg: light-dark(#f5f6f1, #0d110c);
+  --surface: light-dark(#ffffff, #161c15);
+  --surface-2: light-dark(#eff2ea, #1f271d);
+  --ink: light-dark(#14180f, #eef1e8);
+  --muted: light-dark(#5b6455, #a3ad99);
+  --line: light-dark(#e2e6dc, #2a3327);
+  --line-strong: light-dark(#c9cfc0, #3b4636);
+
+  /* Marca */
+  --brand: #1f4d2b;
+  --brand-2: #2f6b3d;
+  --brand-ink: #f3f7ee;
+  --brand-muted: rgb(243 247 238 / .76);
+  --link: light-dark(#2f6b3d, #9fd16a);
+  --accent: #f2a900;
+  --accent-hover: #ffb81a;
+  --accent-ink: #1b1400;
+
+  /* Macros */
+  --c-protein: #e5462e;
+  --c-carbs: light-dark(#e09c00, #f2b01e);
+  --c-fat: light-dark(#5f8a1e, #93c24c);
+  --c-fiber: #8b5e34;
+  --c-water: light-dark(#1f7fb8, #5bb3e6);
+
+  /* Estados */
+  --ok: light-dark(#2f8f46, #5ec27a);
+  --danger: light-dark(#c0341d, #ff7a63);
+  --warn-bg: light-dark(#fff3c9, #3a3010);
+  --warn-ink: light-dark(#3d2c00, #ffe8a3);
+
+  /* Forma */
+  --radius-sm: 10px;
+  --radius: 14px;
+  --radius-lg: 20px;
+  --shadow-sm: 0 1px 2px rgb(16 24 12 / .06), 0 1px 1px rgb(16 24 12 / .04);
+  --shadow: 0 1px 2px rgb(16 24 12 / .05), 0 8px 24px rgb(16 24 12 / .07);
+  --shadow-lg: 0 24px 64px rgb(10 14 9 / .28);
+
+  /* Tipografía */
+  --font: "Archivo", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  /* Layout */
+  --container: 1240px;
+  --header-h: 116px; /* lo actualiza js/views/header.js */
+  --ease: cubic-bezier(.2, .7, .2, 1);
+}
+
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }

@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PlatoFit</title>
+  <meta name="claude:search" content="Planificador de dieta para gym y running: calcula tus calorías y macros con tus medidas, eliges los alimentos que consigues y arma un menú semanal con porciones caseras, recetas y lista del súper. Incluye fichas nutrimentales con ilustraciones 3D de alimentos y una guía de carbohidratos e hidratación para corredores. Estilo app de nutrición en verde aguacate.">
+  <meta name="description" content="Calcula tus calorías y macros, elige tus alimentos y arma tu menú semanal para gym o running.">
+  <meta name="theme-color" content="#1f4d2b">
+  <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/views.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <!-- Iconos (trazo 24×24) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5h.01"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8h14l-3.5-3.5M20 16H6l3.5 3.5"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.5-4.6L4 8M4 4v4h4M4 13a8 8 0 0 0 14.5 4.6L20 16M20 20v-4h-4"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3c.8 3.6 5 5.3 5 10a5 5 0 0 1-10 0c0-2.4 1.3-3.6 2-5 .9.9 1.4 2 1.5 3 1.2-2 1.7-4.7 1.5-8z"/></symbol>
+    <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h10.2L20 8H6.2"/><circle cx="9" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4.5M12 17.3h.01"/></symbol>
+    <symbol id="i-chef" viewBox="0 0 24 24"><path d="M7 14.5a4 4 0 0 1-.4-7.9 5.5 5.5 0 0 1 10.8 0 4 4 0 0 1-.4 7.9V20H7z"/><path d="M7 17h10"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2.5L4.5 14H11l-1 7.5L19.5 10H13z"/></symbol>
+    <symbol id="i-plate" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/></symbol>
+    <symbol id="i-run" viewBox="0 0 24 24"><circle cx="15" cy="4.5" r="1.8"/><path d="M7 21l3.5-6 3 2.5V22M5.5 11.5l3-3.5h5l2.5 3.5 3 .5M10.5 15l2-7"/></symbol>
+    <symbol id="i-scale" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M8.5 9a5 5 0 0 1 7 0l-2 2.5h-3z"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+
+  <header class="appbar">
+    <div class="container appbar__row">
+      <a class="brand" href="#datos" aria-label="PlatoFit, inicio">
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <circle cx="16" cy="16" r="15" fill="#f3f7ee"/>
+          <circle cx="16" cy="16" r="10" fill="none" stroke="#e5462e" stroke-width="6" stroke-dasharray="25 63"/>
+          <circle cx="16" cy="16" r="10" fill="none" stroke="#f2a900" stroke-width="6" stroke-dasharray="22 63" stroke-dashoffset="-25"/>
+          <circle cx="16" cy="16" r="10" fill="none" stroke="#7fae35" stroke-width="6" stroke-dasharray="16 63" stroke-dashoffset="-47"/>
+        </svg>
+        <span>PlatoFit</span>
+      </a>
+      <dl class="goal-summary" id="goal-summary" aria-label="Tu meta diaria" aria-live="polite"></dl>
+    </div>
+    <nav class="container stepper" aria-label="Pasos">
+      <a class="stepper__item" href="#datos" data-route="datos"><span class="stepper__num" data-n="1">1</span><span class="stepper__text"><small>Paso 1</small>Tus datos</span></a>
+      <a class="stepper__item" href="#alimentos" data-route="alimentos"><span class="stepper__num" data-n="2">2</span><span class="stepper__text"><small>Paso 2</small>Tus alimentos</span></a>
+      <a class="stepper__item" href="#menu" data-route="menu"><span class="stepper__num" data-n="3">3</span><span class="stepper__text"><small>Paso 3</small>Tu menú</span></a>
+      <a class="stepper__item stepper__item--extra" href="#running" data-route="running"><span class="stepper__num" data-n="+"><svg class="icon" aria-hidden="true"><use href="#i-run"></use></svg></span><span class="stepper__text"><small>Extra</small>Running</span></a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- Paso 1 · Tus datos -->
+    <section class="view" id="view-datos" data-view="datos" aria-labelledby="title-datos" hidden>
+      <div class="hero">
+        <div class="container hero__inner">
+          <h1 id="title-datos">¿Cuántas calorías necesitas?</h1>
+          <p class="hero__lead">Llena tus datos. El cálculo se actualiza al momento y es la base de tu menú.</p>
+
+          <div class="calculator">
+            <form class="card calculator__form" id="profile-form" autocomplete="off" novalidate>
+              <fieldset class="form-section">
+                <legend>Tu entrenamiento</legend>
+                <div class="segmented" data-choice="sport" role="group" aria-label="Entreno principal"></div>
+              </fieldset>
+
+              <fieldset class="form-section">
+                <legend>Sobre ti</legend>
+                <div class="form-grid">
+                  <div class="segmented span-2" data-choice="sex" role="group" aria-label="Sexo"></div>
+                  <div class="field">
+                    <label for="age">Edad</label>
+                    <div class="input-wrap"><input class="input" id="age" data-field="age" type="number" inputmode="numeric" min="16" max="90"><span class="input-wrap__suffix">años</span></div>
+                  </div>
+                  <div class="field">
+                    <label for="weight">Peso</label>
+                    <div class="input-wrap"><input class="input" id="weight" data-field="weight" type="number" inputmode="decimal" min="35" max="250" step="0.1"><span class="input-wrap__suffix">kg</span></div>
+                  </div>
+                  <div class="field">
+                    <label for="height">Altura</label>
+                    <div class="input-wrap"><input class="input" id="height" data-field="height" type="number" inputmode="numeric" min="130" max="230"><span class="input-wrap__suffix">cm</span></div>
+                  </div>
+                  <div class="field">
+                    <label for="bodyFat">Grasa corporal</label>
+                    <div class="input-wrap"><input class="input" id="bodyFat" data-field="bodyFat" type="number" inputmode="decimal" min="4" max="60" step="0.1" placeholder="Opcional"><span class="input-wrap__suffix">%</span></div>
+                  </div>
+                </div>
+              </fieldset>
+
+              <fieldset class="form-section">
+                <legend>Actividad y objetivo</legend>
+                <div class="form-grid">
+                  <div class="field span-2">
+                    <label for="activity">¿Qué tan activo eres?</label>
+                    <select class="select" id="activity" data-field="activity"></select>
+                  </div>
+                  <div class="field span-2">
+                    <label for="goal">¿Qué quieres lograr?</label>
+                    <select class="select" id="goal" data-field="goal"></select>
+                  </div>
+                  <div class="field span-2" id="field-runLevel">
+                    <label for="runLevel">¿Cuántos km corres por semana?</label>
+                    <select class="select" id="runLevel" data-field="runLevel"></select>
+                  </div>
+                </div>
+              </fieldset>
+
+              <details class="disclosure">
+                <summary>No sé mi % de grasa: calcularlo con cinta métrica</summary>
+                <div class="form-grid disclosure__body">
+                  <div class="field">
+                    <label for="neck">Cuello</label>
+                    <div class="input-wrap"><input class="input" id="neck" type="number" inputmode="decimal"><span class="input-wrap__suffix">cm</span></div>
+                  </div>
+                  <div class="field">
+                    <label for="waist">Cintura</label>
+                    <div class="input-wrap"><input class="input" id="waist" type="number" inputmode="decimal"><span class="input-wrap__suffix">cm</span></div>
+                  </div>
+                  <div class="field" id="field-hip">
+                    <label for="hip">Cadera</label>
+                    <div class="input-wrap"><input class="input" id="hip" type="number" inputmode="decimal"><span class="input-wrap__suffix">cm</span></div>
+                  </div>
+                  <div class="field field--action">
+                    <button type="button" class="btn btn--secondary btn--block" id="navy-calc">Calcular</button>
+                  </div>
+                  <p class="field-msg span-2" id="navy-msg" aria-live="polite"></p>
+                  <p class="hint span-2">Cintura a la altura del ombligo, cuello bajo la nuez y cadera en la parte más ancha (método de la Marina de EE. UU.).</p>
+                </div>
+              </details>
+            </form>
+
+            <div class="calculator__result" aria-live="polite">
+              <p class="result-kcal"><strong id="result-kcal">0</strong><span>kcal al día</span></p>
+              <p class="result-sub" id="result-sub"></p>
+              <div class="plate-layout">
+                <svg viewBox="0 0 200 200" id="macro-plate" class="plate" role="img" aria-label="Reparto de calorías por macronutriente"></svg>
+                <ul class="macro-list" id="macro-list"></ul>
+              </div>
+              <ul class="insights" id="insights"></ul>
+              <div class="alert alert--warn" id="warnings" role="status" hidden></div>
+              <div class="result-actions">
+                <a class="btn btn--primary btn--lg" href="#alimentos">Siguiente: elige tus alimentos <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Paso 2 · Tus alimentos -->
+    <section class="view view--with-dock" id="view-alimentos" data-view="alimentos" aria-labelledby="title-alimentos" hidden>
+      <div class="container">
+        <header class="page-head">
+          <div>
+            <h1 id="title-alimentos">¿Qué alimentos consigues?</h1>
+            <p>Toca los que compras o tienes en casa: tu menú se arma solo con esos. Usa el botón <b>i</b> para ver su ficha, cómo cocinarlo y verlo en grande.</p>
+          </div>
+        </header>
+
+        <div class="toolbar">
+          <div class="toolbar__group">
+            <span class="toolbar__label">Empezar con</span>
+            <div class="toolbar__presets" id="presets"></div>
+          </div>
+          <label class="search">
+            <span class="visually-hidden">Buscar alimento</span>
+            <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>
+            <input class="input" type="search" id="food-search" placeholder="Buscar alimento">
+          </label>
+        </div>
+
+        <div id="food-grid"></div>
+      </div>
+    </section>
+
+    <!-- Paso 3 · Tu menú -->
+    <section class="view" id="view-menu" data-view="menu" aria-labelledby="title-menu" hidden>
+      <div class="container">
+        <header class="page-head">
+          <div>
+            <h1 id="title-menu">Tu menú de la semana</h1>
+            <p id="menu-sub"></p>
+          </div>
+          <button type="button" class="btn btn--secondary" id="regenerate"><svg class="icon" aria-hidden="true"><use href="#i-refresh"></use></svg>Generar otras opciones</button>
+        </header>
+
+        <div class="day-tabs" id="day-tabs" role="tablist" aria-label="Día de la semana"></div>
+
+        <div class="menu-layout">
+          <ol class="timeline" id="meals"></ol>
+          <aside class="summary" aria-label="Resumen">
+            <section class="card summary-card" id="day-summary"></section>
+            <section class="card summary-card" id="shopping"></section>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Running -->
+    <section class="view" id="view-running" data-view="running" aria-labelledby="title-running" hidden>
+      <div class="container">
+        <header class="page-head">
+          <div>
+            <h1 id="title-running">Running: qué comer para rendir y recuperarte</h1>
+            <p>Basado en las guías del ACSM y el COI sobre carbohidratos e hidratación. Usa tu peso y los km por semana del paso 1.</p>
+          </div>
+        </header>
+
+        <div class="run-layout">
+          <form class="card run-form" id="run-form" autocomplete="off" novalidate>
+            <h2 class="card-title"><svg class="icon" aria-hidden="true"><use href="#i-scale"></use></svg>Tu carrera</h2>
+            <div class="form-grid">
+              <div class="field span-2">
+                <label for="run-duration">Duración</label>
+                <div class="input-wrap"><input class="input" id="run-duration" data-run="duration" type="number" inputmode="numeric" min="10" max="400"><span class="input-wrap__suffix">min</span></div>
+              </div>
+              <div class="field">
+                <label for="run-before">Peso antes</label>
+                <div class="input-wrap"><input class="input" id="run-before" data-run="before" type="number" inputmode="decimal" step="0.1"><span class="input-wrap__suffix">kg</span></div>
+              </div>
+              <div class="field">
+                <label for="run-after">Peso después</label>
+                <div class="input-wrap"><input class="input" id="run-after" data-run="after" type="number" inputmode="decimal" step="0.1"><span class="input-wrap__suffix">kg</span></div>
+              </div>
+              <div class="field span-2">
+                <label for="run-fluid">Líquido que tomaste corriendo</label>
+                <div class="input-wrap"><input class="input" id="run-fluid" data-run="fluid" type="number" inputmode="numeric" step="50" placeholder="500"><span class="input-wrap__suffix">ml</span></div>
+              </div>
+            </div>
+            <p class="hint">Pésate sin ropa antes y después de correr para saber cuánto sudas.</p>
+          </form>
+          <div class="run-cards" id="run-cards"></div>
+        </div>
+
+        <div class="run-tables">
+          <section class="card table-card">
+            <h2>Porciones con 30 g de carbohidratos</h2>
+            <p class="muted">Antes o durante la carrera conviene poca fibra. La fructosa junto con glucosa se absorbe por otra vía y permite pasar de 60 g por hora.</p>
+            <div class="scroll"><table class="table" id="carb-table"></table></div>
+          </section>
+          <section class="card table-card">
+            <h2>Al terminar de correr</h2>
+            <p class="muted" id="recovery-sub"></p>
+            <div class="scroll"><table class="table" id="recovery-table"></table></div>
+            <div class="recipe">
+              <h3><svg class="icon" aria-hidden="true"><use href="#i-drop"></use></svg>Bebida casera para correr</h3>
+              <ol class="steps">
+                <li>500 ml de agua + 40 g de azúcar + 1 cucharada de miel.</li>
+                <li>¼ de cucharadita de sal (unos 550 mg de sodio) + jugo de ½ limón.</li>
+                <li>Da unos 56 g de carbohidratos (glucosa + fructosa): rinde para 60–75 min de carrera.</li>
+              </ol>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__grid">
+      <p><b>Aviso:</b> los datos son aproximados y con fines educativos; no sustituyen a un nutriólogo o médico. Si tienes alguna enfermedad, estás embarazada o eres menor de edad, consulta a un profesional antes de hacer déficit.</p>
+      <p>Nutrientes por 100 g: USDA FoodData Central y SMAE. Fórmulas: Mifflin-St Jeor, Katch-McArdle y Marina de EE. UU.; proteína 1.6–2.2 g/kg (ISSN). Ilustraciones: Microsoft Fluent Emoji (licencia MIT). Tus datos se guardan solo en este navegador.</p>
+    </div>
+  </footer>
+
+  <div class="dock" id="dock" hidden>
+    <div class="container dock__inner" id="dock-content"></div>
+  </div>
+
+  <dialog class="food-dialog" id="food-dialog" aria-labelledby="food-dialog-name">
+    <div class="food-dialog__stage" data-stage>
+      <span class="food-dialog__shadow"></span>
+      <span class="food-img food-dialog__img" data-image></span>
+      <span class="food-dialog__hint">Arrastra para inclinar</span>
+    </div>
+    <div class="food-dialog__body">
+      <header>
+        <p class="muted small" data-category></p>
+        <h2 id="food-dialog-name" data-name></h2>
+        <div class="tag-list" data-tags></div>
+      </header>
+      <div class="portion-picker" role="group" aria-label="Porción" data-portions></div>
+      <div class="nutrition-label" data-label></div>
+      <div class="food-dialog__text" data-text></div>
+      <button type="button" class="btn btn--primary btn--block" data-pantry></button>
+    </div>
+    <button type="button" class="icon-btn food-dialog__close" data-close aria-label="Cerrar"><svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg></button>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <noscript><p class="container">PlatoFit necesita JavaScript para calcular tu menú.</p></noscript>
+</body>
+</html>
